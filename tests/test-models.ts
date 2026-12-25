@@ -198,7 +198,6 @@ describe("commandCodeModelsFromApiResponse()", () => {
 
   it("merges manual effort overrides over the generated catalog", () => {
     const validEfforts = new Set(["minimal", "low", "medium", "high", "xhigh", "max"])
-    assert.ok(Object.keys(MODEL_EFFORT_OVERRIDES).length > 0)
     for (const [modelId, efforts] of Object.entries(MODEL_EFFORT_OVERRIDES)) {
       assert.equal(MODEL_REASONING[modelId], true, `${modelId} override needs a reasoning flag`)
       assert.equal(
@@ -214,6 +213,28 @@ describe("commandCodeModelsFromApiResponse()", () => {
     for (const [modelId, efforts] of Object.entries(CATALOG_MODEL_EFFORTS)) {
       assert.deepEqual(MODEL_EFFORTS[modelId], efforts, `${modelId} upstream efforts changed`)
     }
+  })
+
+  it("exposes thinking levels and image input for deepseek/deepseek-v4.1-flash", () => {
+    const modelId = "deepseek/deepseek-v4.1-flash"
+
+    assert.equal(MODEL_REASONING[modelId], true, "v4.1 Flash must be flagged reasoning-capable")
+    assert.deepEqual(MODEL_EFFORTS[modelId], ["low", "high", "max"])
+    assert.deepEqual(thinkingLevelMapForEfforts(MODEL_EFFORTS[modelId]), {
+      minimal: null,
+      low: "low",
+      medium: null,
+      high: "high",
+      xhigh: null,
+      max: "max",
+    })
+    assert.deepEqual(thinkingMetadataForModel(modelId)?.thinking, {
+      mode: "effort",
+      effortMap: { low: "low", high: "high", max: "max" },
+      efforts: ["low", "high", "max"],
+    })
+    assert.equal(modelSupportsImageInput(modelId), true)
+    assert.deepEqual(inputModalitiesForModel(modelId), ["text", "image"])
   })
 
   it("builds separate canonical pi and OMP metadata", () => {

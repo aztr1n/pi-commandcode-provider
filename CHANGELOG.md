@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Expose selectable thinking levels (`low`, `high`, `max`) and image input for `deepseek/deepseek-v4.1-flash` by refreshing the capability snapshot from `command-code@1.44.0` to `command-code@1.54.0`, so Pi and Oh My Pi forward the selected `reasoning_effort` for that model instead of keeping thinking disabled.
+- Carry the rest of the `command-code@1.54.0` refresh: image input for `xai/grok-4.6`, reasoning-capable `gpt-6-astra` and `inclusionai/ling-3.0-flash-sante:free` (with a 32,768-token output limit for the latter), and selectable efforts for `gpt-6-astra` and `MiniMaxAI/MiniMax-M3`.
+- Drop the manual Muse Spark effort overrides now that the CLI publishes its own levels for those ids. This is a deliberate capability change: upstream no longer lists `minimal` for `meta/muse-spark-1.1`, `meta/muse-spark-1.2`, `meta/muse-spark-1.2-contributor`, and `meta/muse-spark-1.3-contributor`, and `meta/muse-spark-1.3` gains `max`.
+
 ## 0.6.4 - 2026-09-03
 
 - Refresh the generated Command Code capability catalog from `command-code@1.40.1` to `command-code@1.44.0`, adding current image-input, reasoning, effort, and output-limit metadata for newly published models.
